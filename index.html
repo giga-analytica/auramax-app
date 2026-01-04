@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AURA MAX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background-color: #000; color: #fff; font-family: sans-serif; overflow-x: hidden; }
+        .tg-gradient { background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%); }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="p-4">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-2xl font-bold italic text-blue-400">AURA MAX</h1>
+            <p id="user-tier" class="text-xs text-gray-400">Tier: LURKER</p>
+        </div>
+        <div class="glass p-2 rounded-xl text-right">
+            <p class="text-xs text-gray-500">STREET CRED</p>
+            <p id="user-cred" class="text-lg font-mono font-bold text-yellow-400">0</p>
+        </div>
+    </div>
+
+    <div class="glass rounded-full h-4 w-full mb-8 overflow-hidden">
+        <div id="energy-bar" class="tg-gradient h-full w-1/4"></div>
+    </div>
+
+    <div class="glass rounded-3xl p-6 text-center mb-6">
+        <h2 class="text-xl font-bold mb-2">Boost your Motion</h2>
+        <p class="text-sm text-gray-400 mb-4">Complete 5 tasks to unlock your next post.</p>
+        <button onclick="Telegram.WebApp.showAlert('Opening Task Pool...')" class="tg-gradient w-full py-4 rounded-2xl font-bold text-lg shadow-lg shadow-blue-500/20">
+            Earn Energy
+        </button>
+    </div>
+
+    <script>
+        // Initialize Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Makes the app full screen
+        
+        // Get User Info from Telegram
+        const user = tg.initDataUnsafe?.user;
+        if (user) {
+            document.getElementById('user-tier').innerText = `User: @${user.username}`;
+        }
+
+        // Apply Telegram Theme Colors
+        document.body.style.setProperty('--tg-theme-bg-color', tg.backgroundColor);
+    </script>
+</body>
+</html>
