@@ -2,104 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AURA MAX | Hub</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA MAX</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { background-color: #050505; color: #fff; font-family: sans-serif; }
-        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .neon-border { border: 1px solid #229ED9; box-shadow: 0 0 15px rgba(34, 158, 217, 0.2); }
-        .task-card:active { transform: scale(0.98); transition: 0.1s; }
+        body { background-color: #000; color: #0088cc; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; }
+        .btn { background: #0088cc; color: white; padding: 15px 30px; border-radius: 12px; border: none; font-weight: bold; margin-top: 20px; cursor: pointer; }
     </style>
 </head>
-<body class="p-5">
-
-    <div class="flex justify-between items-center mb-8">
-        <div>
-            <h1 class="text-xl font-black italic tracking-tighter text-blue-400">AURA MAX</h1>
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                <p id="tier-label" class="text-[10px] uppercase tracking-widest text-gray-400">Seed Tier</p>
-            </div>
-        </div>
-        <div class="text-right">
-            <p class="text-[10px] text-gray-500 font-bold uppercase">Aura Balance</p>
-            <p id="aura-count" class="text-2xl font-mono font-bold text-white">0</p>
-        </div>
-    </div>
-
-    <div class="mb-10">
-        <div class="flex justify-between text-[10px] mb-2 px-1">
-            <span class="text-blue-400 font-bold uppercase">Energy Pulse</span>
-            <span id="energy-text" class="text-gray-400">100/100</span>
-        </div>
-        <div class="w-full h-3 glass rounded-full overflow-hidden">
-            <div id="energy-bar" class="h-full bg-gradient-to-r from-blue-600 to-cyan-400 w-full transition-all duration-500"></div>
-        </div>
-    </div>
-
-    <h2 class="text-sm font-bold mb-4 px-1 text-gray-400 uppercase tracking-widest">Active Quests</h2>
-    <div id="task-list" class="space-y-3">
-        <div onclick="doTask(1, 'https://instagram.com', 50)" class="task-card glass p-4 rounded-2xl flex justify-between items-center cursor-pointer hover:bg-white/5">
-            <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center font-bold">IG</div>
-                <div>
-                    <p class="text-sm font-bold">Boost Elite Creator</p>
-                    <p class="text-[10px] text-gray-500">+50 Aura • Like & Follow</p>
-                </div>
-            </div>
-            <div class="text-blue-400 text-xl font-bold">→</div>
-        </div>
-    </div>
+<body>
+    <h1 style="color: white; font-style: italic;">AURA MAX LIVE</h1>
+    <div id="status" style="color: #555;">Connecting to Telegram...</div>
+    <button class="btn" onclick="testApp()">VERIFY SYSTEM</button>
 
     <script>
         const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.enableClosingConfirmation();
-
-        let aura = 0;
-        let energy = 100;
-
-        function doTask(id, url, reward) {
-            if (energy < 20) {
-                tg.HapticFeedback.notificationOccurred('error');
-                tg.showAlert("Low Energy! Wait for recovery.");
-                return;
-            }
-
-            tg.showConfirm("Proceeding to external Quest. Stay for 10s to claim Aura.", (confirmed) => {
-                if (confirmed) {
-                    tg.openLink(url);
-                    
-                    // Simulated verification
-                    setTimeout(() => {
-                        aura += reward;
-                        energy -= 20;
-                        updateUI();
-                        tg.HapticFeedback.notificationOccurred('success');
-                    }, 5000); // 5 second "check"
-                }
-            });
+        tg.expand(); // Force full screen
+        
+        // Show username to prove connection
+        const user = tg.initDataUnsafe?.user;
+        if (user) {
+            document.getElementById('status').innerText = "Vibe Check: @" + user.username;
+            document.getElementById('status').style.color = "#00ff00";
+        } else {
+            document.getElementById('status').innerText = "Running outside of Telegram";
         }
 
-        function updateUI() {
-            document.getElementById('aura-count').innerText = aura.toLocaleString();
-            document.getElementById('energy-text').innerText = `${energy}/100`;
-            document.getElementById('energy-bar').style.width = `${energy}%`;
-            
-            if (aura > 500) document.getElementById('tier-label').innerText = "Rising Tier";
-            if (aura > 2000) document.getElementById('tier-label').innerText = "Elite Tier";
+        function testApp() {
+            tg.HapticFeedback.impactOccurred('medium');
+            tg.showAlert("Aura Max is operational. Ready to break the bank.");
         }
-
-        // Auto-recover energy every 30 seconds
-        setInterval(() => {
-            if (energy < 100) {
-                energy += 5;
-                if (energy > 100) energy = 100;
-                updateUI();
-            }
-        }, 30000);
     </script>
 </body>
 </html>
